@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research & Insights | CreativeBoye Agency</title>
+  <meta name="description" content="Explore the internal R&D lab of CreativeBoye Agency — secure GovCloud topologies, Section 508 remediation guides, and modern front-end engineering notes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ===== NAVIGATION ===== -->
+  <nav id="main-nav" class="nav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo" id="nav-logo">
+        <span class="logo-mark">CB</span>
+        <span class="logo-text">CreativeBoye<span class="logo-accent">Agency</span></span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#services" class="nav-link">Services</a>
+        <a href="capabilities.html" class="nav-link">Capabilities</a>
+        <a href="performance.html" class="nav-link">Past Performance</a>
+        <a href="research.html" class="nav-link active">Research</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a href="contact.html" class="btn btn-primary" id="nav-cta">Request Consultation</a>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <header class="page-header">
+    <div class="container">
+      <div class="page-header-tag" data-animate="fade-up">R&D Lab & Publications</div>
+      <h1 class="page-header-title" data-animate="fade-up" data-delay="100">
+        Engineering Insights & <span>Technical Notes</span>.
+      </h1>
+      <p style="font-size: 18px; color: var(--text-secondary); max-width: 640px; margin-top: 24px; line-height: 1.7;" data-animate="fade-up" data-delay="150">We document our findings from real client implementations, compiling guidelines on security orchestration, accessibility engineering, and visual systems.</p>
+      <div class="header-divider" data-animate="fade-up" data-delay="200" style="width: 80px; height: 4px; background: var(--primary); margin-top: 32px; border-radius: 2px;"></div>
+    </div>
+  </header>
+
+  <!-- ===== BLOG LAB LOGS ===== -->
+  <section class="section" style="background: var(--bg-deep); padding-top: 60px;">
+    <div class="container">
+      
+      <!-- Category Filter Bar -->
+      <div class="blog-categories-bar" data-animate="fade-up">
+        <button class="blog-category-btn active">All Publications</button>
+        <button class="blog-category-btn">DevOps & Cloud</button>
+        <button class="blog-category-btn">Accessibility</button>
+        <button class="blog-category-btn">Digital Experience</button>
+        <button class="blog-category-btn">Media Production</button>
+      </div>
+
+      <div class="blog-layout">
+        
+        <!-- Featured Article -->
+        <article class="blog-featured" data-animate="fade-up">
+          <div class="blog-featured-media">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+          </div>
+          <div class="blog-featured-content">
+            <div class="blog-meta">
+              <span class="blog-category">DevOps & Cloud</span>
+              <span>10 Min Read</span>
+              <span>•</span>
+              <span>July 2026</span>
+            </div>
+            <a href="#" class="blog-title-link">
+              <h2 class="blog-featured-title">Securing Web Applications in Air-Gapped Environments: A Containerized Approach</h2>
+            </a>
+            <p class="blog-desc">We explore methodologies for deploying secure mobile field utilities and relational database clusters inside highly restricted, offline networks using containerized isolation (Docker) and authoritative database parameters.</p>
+            <div class="blog-meta" style="margin-top: 8px;">
+              <span>By CreativeBoye Labs</span>
+            </div>
+            <a href="#" class="blog-read-more">
+              <span>Read Lab Note</span>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4.167 10h11.666M10 4.167L15.833 10 10 15.833" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Grid of Recent Notes -->
+        <div class="blog-grid">
+          
+          <!-- Card 1: Accessibility -->
+          <article class="blog-card" data-animate="fade-up" data-delay="100">
+            <div class="blog-card-media">
+              <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+            </div>
+            <div class="blog-card-content">
+              <div class="blog-meta">
+                <span class="blog-category">Accessibility</span>
+                <span>7 Min Read</span>
+              </div>
+              <a href="#" class="blog-title-link">
+                <h3 class="blog-card-title">Implementing WCAG 2.1 AA/AAA Focus Traps in JavaScript Frameworks</h3>
+              </a>
+              <p class="blog-card-desc">A deep-dive technical note on building accessible modal loops, screen-reader focus traps, and keyboard-bypass navigation paths to pass Section 508 audits.</p>
+              <a href="#" class="blog-read-more" style="margin-top: auto; padding-top: 16px;">
+                <span>Read Lab Note</span>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4.167 10h11.666M10 4.167L15.833 10 10 15.833" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: Media Production -->
+          <article class="blog-card" data-animate="fade-up" data-delay="200">
+            <div class="blog-card-media">
+              <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            </div>
+            <div class="blog-card-content">
+              <div class="blog-meta">
+                <span class="blog-category">Media Production</span>
+                <span>5 Min Read</span>
+              </div>
+              <a href="#" class="blog-title-link">
+                <h3 class="blog-card-title">Next-Gen Content Pipelines: Blackmagic 6K RAW to Web-Optimized Media Delivery</h3>
+              </a>
+              <p class="blog-card-desc">How we capture cinema-grade training assets, color grade in DaVinci Resolve, and encode high-performance web streams with metadata catalog preservation.</p>
+              <a href="#" class="blog-read-more" style="margin-top: auto; padding-top: 16px;">
+                <span>Read Lab Note</span>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4.167 10h11.666M10 4.167L15.833 10 10 15.833" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3: Digital Experience -->
+          <article class="blog-card" data-animate="fade-up" data-delay="300">
+            <div class="blog-card-media">
+              <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            </div>
+            <div class="blog-card-content">
+              <div class="blog-meta">
+                <span class="blog-category">Digital Experience</span>
+                <span>8 Min Read</span>
+              </div>
+              <a href="#" class="blog-title-link">
+                <h3 class="blog-card-title">Architecting a Governed Federal Design System</h3>
+              </a>
+              <p class="blog-card-desc">How we design and scale component-based UI libraries for multi-tenant federal websites, ensuring visual governance and brand accessibility compliance.</p>
+              <a href="#" class="blog-read-more" style="margin-top: auto; padding-top: 16px;">
+                <span>Read Lab Note</span>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4.167 10h11.666M10 4.167L15.833 10 10 15.833" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <span class="logo-mark">CB</span>
+            <span class="logo-text">CreativeBoye<span class="logo-accent">Agency</span></span>
+          </a>
+          <p class="footer-tagline">Enterprise-Grade Digital Experience & Technical Infrastructure for Government and Private Sectors.</p>
+          <div class="footer-social">
+            <a href="#" class="social-link" aria-label="Twitter/X">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="LinkedIn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="YouTube">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.33z" stroke="currentColor" stroke-width="2"/><path d="M9.75 15.02l5.75-3.27-5.75-3.27v6.54z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-links-group">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="digital-experience.html">Digital Experience</a></li>
+            <li><a href="accessibility-compliance.html">Accessibility Compliance</a></li>
+            <li><a href="managed-infrastructure.html">Managed Infrastructure</a></li>
+            <li><a href="strategic-content.html">Strategic Content</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="capabilities.html">Capabilities</a></li>
+            <li><a href="performance.html">Past Performance</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h4>Trust Signals</h4>
+          <div class="trust-badges">
+            <div class="trust-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Section 508 Certified</span>
+            </div>
+            <div class="trust-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>CompTIA A+</span>
+            </div>
+            <div class="trust-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7c0-2-1-3-3-3H7C5 4 4 5 4 7z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12h8M8 8h8M8 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span>Mura CMS Certified</span>
+            </div>
+            <div class="trust-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>SAM.gov Registered</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 <a href="https://creativeboyeagency.com">CreativeBoye Agency</a>. All Rights Reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
