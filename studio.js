@@ -62,37 +62,27 @@ document.addEventListener('focusin',e=>{
 const viewer = document.querySelector('.work + dialog')
 if(viewer && viewer.showModal){
   const container=viewer.querySelector('.embed')
-  let currentProject
-  for(const button of document.querySelectorAll('.launch')){
-    button.hidden=false
-    button.onclick=()=>{
-      currentProject=button.closest('.project')
-      const name=currentProject.querySelector('h2').textContent
-      const layouts=button.hasAttribute('data-layouts')
-      const label=name+(layouts?' · Desktop and mobile layouts':button.dataset.live?' · Live website':' · Case study')
+  const external=viewer.querySelector('.external-study')
+  for(const link of document.querySelectorAll('.project .launch')){
+    link.setAttribute('aria-haspopup','dialog')
+    link.addEventListener('click',event=>{
+      if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return
+      event.preventDefault()
+      const name=link.closest('.project').querySelector('h2').textContent
+      const live=link.hasAttribute('data-live')
+      const label=name+(live?' · Live website':' · Case study')
       viewer.querySelector('strong').textContent=label
+      external.href=link.href
       const frame=document.createElement('iframe')
       frame.title=label
       frame.referrerPolicy='no-referrer'
       frame.sandbox='allow-scripts allow-same-origin'
-      if(button.dataset.live){
-        frame.src=button.dataset.live
-      }else{
-        const slug=currentProject.querySelector('[data-case]').dataset.case
-        frame.sandbox.add('allow-popups','allow-popups-to-escape-sandbox')
-        frame.src='https://www.thomasboyeasante.com/work/'+slug+(layouts?'#designs':'')
-      }
+      if(!live)frame.sandbox.add('allow-popups','allow-popups-to-escape-sandbox')
+      frame.src=link.href
       container.replaceChildren(frame)
       viewer.showModal()
-    }
+    })
   }
   viewer.querySelector('.viewer-bar button').onclick=()=>viewer.close()
   viewer.onclose=()=>container.replaceChildren()
-  viewer.querySelector('.fallback').onclick=()=>{
-    viewer.close()
-    const details=currentProject.querySelector('details')
-    details.open=true
-    details.querySelector('summary').focus()
-    details.scrollIntoView({block:'start'})
-  }
 }
