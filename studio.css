@@ -87,7 +87,7 @@ footer nav{display:flex;gap:14px 28px;flex-wrap:wrap}
 .intro .lead{max-width:60ch}
 .service-hero{position:relative;isolation:isolate;overflow:hidden}
 .service-hero .wrap{position:relative}
-.service-hero .sculpture{position:absolute;z-index:-1;pointer-events:none;right:0;bottom:clamp(-100px,-6vw,-55px);transform:translateY(19%);width:39%;height:auto;opacity:.62;mask-image:linear-gradient(125deg,transparent 4%,#0008 29%,#000 64%,#0005 95%)}
+.service-hero .sculpture{position:absolute;z-index:-1;pointer-events:none;right:0;top:50%;transform:translateY(-50%);width:39%;height:auto;opacity:.32;mask-image:linear-gradient(110deg,transparent 3%,#0007 31%,#000 74%,#0009 100%)}
 .service-hero h1,.service-hero .lead{max-width:61%}
 @media(max-width:960px){
 .service-hero .sculpture{right:-9%;width:49%}
@@ -95,7 +95,7 @@ footer nav{display:flex;gap:14px 28px;flex-wrap:wrap}
 }
 @media(max-width:720px){
 .service-hero h1,.service-hero .lead{max-width:100%}
-.service-hero .sculpture{width:min(66%,320px);right:-22%;opacity:.42;mask-image:linear-gradient(130deg,transparent 32%,#0003 49%,#000 75%)}
+.service-hero .sculpture{width:min(66%,320px);right:-22%;opacity:.23;mask-image:linear-gradient(95deg,transparent 16%,#0003 45%,#000 82%)}
 .service-hero .kicker{max-width:82%;font-size:10px;letter-spacing:.06em;gap:6px}.service-hero .kicker:before{width:16px}
 }
 @media print{.service-hero .sculpture{display:none}}
