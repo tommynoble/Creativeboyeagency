@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Design Systems: Choreographing Micro-Interactions Without Sacrificing Performance | CreativeBoye Agency</title>
+<meta name="description" content="Motion Design Systems: Choreographing Micro-Interactions Without Sacrificing Performance">
+<link rel="icon" href="favicon-32x32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#092f30">
+<link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script>
+</head>
+<body class="research-motion-design-systems">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.jpg" width="44" height="44" alt=""><b>CreativeBoye<span> Agency</span></b></a>
+<button id="menu" aria-controls="navigation" aria-expanded="false" hidden>Menu <span aria-hidden="true">+</span></button>
+<nav id="navigation" aria-label="Main"><a href="index.html">Home</a><a href="index.html#services">Services</a><a href="capabilities.html">Capabilities</a><a href="research.html" aria-current="page">Research</a><a href="performance.html">Portfolio</a><a class="button talk" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main id="main"><article class="reading"><a href="research.html">← Research</a><h1>Motion Design Systems: Choreographing Micro-Interactions Without Sacrificing Performance</h1><p class="by">CreativeBoye Labs &nbsp; / &nbsp; Design &nbsp; / &nbsp; April 2026</p><p>Most motion design guidance is written assuming a recent laptop and a fast connection. Federal web properties get used on a much wider spread of hardware, including agency-issued machines that are years behind consumer refresh cycles. Our motion system had to be designed around that reality from the start, not retrofitted onto it.</p>
+
+<h2>Timing as tokens, not magic numbers</h2>
+<p>Every duration and easing curve in the system is a token &mdash; <code>motion.duration.fast</code>, <code>motion.easing.standard</code> &mdash; rather than a value typed directly into a component. This did two things: it kept the motion language consistent across a design team of six, and it gave us a single place to change behavior globally when performance testing showed an issue.</p>
+
+<h3>An animation budget, enforced</h3>
+<p>We set a hard rule early: no single page load may run more than three simultaneous entrance animations, and no animation may run longer than 400ms without an explicit design review exception. This wasn't arbitrary &mdash; it came directly out of profiling sessions on a mid-range government laptop where four or more concurrent animated elements reliably dropped below 30fps.</p>
+
+<h2>Respecting <code>prefers-reduced-motion</code> as a first-class state</h2>
+<p>Reduced motion isn't an edge case we test once and forget; it's a rendering mode our component library supports directly. Every animated component ships with a reduced-motion variant defined at the token level, so switching the system preference swaps durations to near-zero and replaces transform-based transitions with simple opacity crossfades, rather than relying on individual developers to remember a media query.</p>
+
+<pre><code>@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-fast: 0.01ms;
+    --motion-duration-standard: 0.01ms;
+  }
+}</code></pre>
+
+<blockquote>
+  A motion system that only performs well in a demo is a liability. The bar is a five-year-old government laptop on a wired network, not a design team's MacBook.
+</blockquote>
+
+<h3>Compositor-only properties, without exception</h3>
+<p>Every animation in the library is restricted to <code>transform</code> and <code>opacity</code> &mdash; the two properties a browser can animate on the compositor thread without triggering layout or paint. Early prototypes that animated <code>width</code> or <code>top</code> looked identical on a design laptop and visibly janky on constrained hardware, which is precisely the gap the system exists to close.</p>
+
+<h2>Measuring whether the motion actually helps</h2>
+<p>We instrument task-completion time on flows before and after a motion treatment ships, specifically because a well-regarded internal debate about whether an animation "feels premium" is not the same question as whether it helps a user complete a form faster. In the cases where added motion increased completion time or bounce on multi-step forms, we removed it, regardless of how it looked in the design review.</p>
+      <a class="simple" href="research.html">All research →</a></article></main>
+<footer><div class="wrap">
+<div class="foot-top"><a class="brand" href="index.html"><img src="logo.jpg" width="44" height="44" alt=""><b>CreativeBoye<span> Agency</span></b></a><div><a href="mailto:hello@creativeboyeagency.com">hello@creativeboyeagency.com</a><br>Fredericksburg, Virginia</div>
+<nav aria-label="Footer"><a href="capabilities.html">Federal capabilities</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav></div>
+<div class="foot-bottom"><span>© 2026 CreativeBoye Agency, LLC</span><a href="performance.html">Thomas Boye Asante · Portfolio</a></div>
+</div></footer></body></html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automated Accessibility Testing: Building a CI/CD Gate for Section 508 Compliance | CreativeBoye Agency</title>
+<meta name="description" content="Automated Accessibility Testing: Building a CI/CD Gate for Section 508 Compliance">
+<link rel="icon" href="favicon-32x32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#092f30">
+<link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script>
+</head>
+<body class="research-accessibility-cicd">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.jpg" width="44" height="44" alt=""><b>CreativeBoye<span> Agency</span></b></a>
+<button id="menu" aria-controls="navigation" aria-expanded="false" hidden>Menu <span aria-hidden="true">+</span></button>
+<nav id="navigation" aria-label="Main"><a href="index.html">Home</a><a href="index.html#services">Services</a><a href="capabilities.html">Capabilities</a><a href="research.html" aria-current="page">Research</a><a href="performance.html">Portfolio</a><a class="button talk" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main id="main"><article class="reading"><a href="research.html">← Research</a><h1>Automated Accessibility Testing: Building a CI/CD Gate for Section 508 Compliance</h1><p class="by">CreativeBoye Labs &nbsp; / &nbsp; Accessibility &nbsp; / &nbsp; April 2026</p><p>Every 508 remediation engagement we've run ends the same conversation: the client asks how to make sure the fixes stay fixed. Manual audits catch what's already broken, but they run quarterly at best, and a determined developer can reintroduce a contrast violation or an unlabeled form field in an afternoon. The only durable answer is to move the check into the pipeline, where it runs on every pull request.</p>
+
+<h2>What automated tools actually catch</h2>
+<p>We use axe-core as the automated layer, run headlessly against every route in the application as part of the build. It's honest to say up front what this catches and what it doesn't: axe-core reliably flags missing alt text, insufficient color contrast, unlabeled form controls, and invalid ARIA usage. It does not reliably catch keyboard trap issues, illogical focus order, or content that technically has a label but doesn't make sense read aloud.</p>
+
+<h3>Wiring it into the pipeline</h3>
+<pre><code>test('homepage has no automated a11y violations', async ({ page }) =&gt; {
+  await page.goto('/');
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'section508'])
+    .analyze();
+  expect(results.violations).toEqual([]);
+});</code></pre>
+<p>Every violation is tagged with its WCAG success criterion, which makes the failure message actionable for a developer who has never read the WCAG spec directly &mdash; the CI failure links straight to the relevant criterion and a short internal explainer.</p>
+
+<h2>The gate has to be a gate, not a warning</h2>
+<p>We initially rolled this out as a non-blocking check that posted a warning comment on pull requests. Violations kept merging anyway, because a warning with no enforcement is background noise within a week. Making the check a required, blocking status check &mdash; the same tier as unit tests &mdash; was the change that actually stopped regressions from reaching production.</p>
+
+<blockquote>
+  If an accessibility check can be merged around, it will be. Treat it exactly like a failing unit test, because functionally, that's what it is.
+</blockquote>
+
+<h3>Handling false positives without disabling the rule</h3>
+<p>Automated scanners occasionally flag legitimate patterns &mdash; a decorative SVG icon inside a button that already has a text label, for instance. Rather than disabling axe-core rules globally, we require an inline suppression with a mandatory comment explaining why the specific instance is a false positive. This keeps the suppression list auditable instead of becoming a silent way to bypass the gate.</p>
+
+<h2>The manual layer that still has to exist</h2>
+<p>The CI gate is paired with a lightweight manual checklist that runs on every release candidate &mdash; a keyboard-only pass through new flows, and a screen reader spot-check on any new interactive component. Automated testing catches roughly a third of WCAG success criteria reliably; the rest still require a human, and pretending otherwise is how "we have an accessibility test suite" quietly turns into "we have an accessibility test suite that misses the failures that actually get agencies sued."</p>
+      <a class="simple" href="research.html">All research →</a></article></main>
+<footer><div class="wrap">
+<div class="foot-top"><a class="brand" href="index.html"><img src="logo.jpg" width="44" height="44" alt=""><b>CreativeBoye<span> Agency</span></b></a><div><a href="mailto:hello@creativeboyeagency.com">hello@creativeboyeagency.com</a><br>Fredericksburg, Virginia</div>
+<nav aria-label="Footer"><a href="capabilities.html">Federal capabilities</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav></div>
+<div class="foot-bottom"><span>© 2026 CreativeBoye Agency, LLC</span><a href="performance.html">Thomas Boye Asante · Portfolio</a></div>
+</div></footer></body></html>

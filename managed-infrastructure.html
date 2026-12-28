@@ -1,200 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Managed Infrastructure | CreativeBoye Agency</title>
-  <meta name="description" content="Secure, scalable Managed Infrastructure solutions. Containerized orchestration, AWS GovCloud setups, database tuning, and automated CI/CD pipelines.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="manifest" href="site.webmanifest">
-  <meta property="og:image" content="android-chrome-512x512.png">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:image" content="android-chrome-512x512.png">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Managed infrastructure | CreativeBoye Agency</title>
+<meta name="description" content="We help teams plan hosting, release updates and keep their digital services running.">
+<link rel="icon" href="favicon-32x32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#092f30">
+<link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script>
 </head>
-<body>
-  <!-- ===== NAVIGATION ===== -->
-  <nav id="main-nav" class="nav">
-    <div class="nav-container">
-      <a href="index.html" class="nav-logo" id="nav-logo">
-        <img src="logo.jpg" alt="CreativeBoye Agency" class="logo-mark">
-        <span class="logo-text">CreativeBoye<span class="logo-accent">Agency</span></span>
-      </a>
-      <div class="nav-links" id="nav-links">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="index.html#services" class="nav-link">Services</a>
-        <a href="capabilities.html" class="nav-link">Capabilities</a>
-        <a href="performance.html" class="nav-link">Past Performance</a>
-        <a href="research.html" class="nav-link">Research</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-      </div>
-      <div class="nav-actions">
-        <a href="contact.html" class="btn btn-primary" id="nav-cta">Request Consultation</a>
-      </div>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- ===== PAGE HEADER ===== -->
-  <header class="page-header">
-    <div class="container">
-      <div class="page-header-tag" data-animate="fade-up">Technical Infrastructure</div>
-      <h1 class="page-header-title" data-animate="fade-up" data-delay="100">
-        Enterprise Cloud & <span>Secure Operations</span>.
-      </h1>
-      <div class="header-divider" data-animate="fade-up" data-delay="200" style="width: 80px; height: 4px; background: var(--primary); margin-top: 32px; border-radius: 2px;"></div>
-    </div>
-  </header>
-
-  <!-- ===== THE VISION (INSTITUTIONAL LIGHT) ===== -->
-  <section class="section" style="background: #f4f7f6; color: var(--text-dark);">
-    <div class="container">
-      <div class="section-header" style="text-align: left; max-width: 800px; margin-bottom: 80px;">
-        <span class="section-tag" style="background: var(--primary-subtle); color: var(--primary-dark);">Core Infrastructure</span>
-        <h2 class="section-title" style="color: var(--text-dark);">Zero-Downtime Reliability <br>For <span class="text-gradient">High-Stakes Systems</span></h2>
-        <p class="section-desc" style="color: var(--text-dark-secondary);">Modern infrastructure demands absolute resilience. We architect secure, containerized environments and GovCloud clusters that ensure your databases, services, and assets remain highly available and fully protected.</p>
-      </div>
-
-      <div class="capabilities-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;">
-        <!-- Deep Dive 1: Orchestration -->
-        <div class="service-card" data-animate="fade-up" data-delay="0" style="display: flex; flex-direction: column; height: 100%; padding: 48px;">
-          <div class="service-icon" style="margin-bottom: 32px;">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="1.5"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
-          </div>
-          <div class="service-tag" style="margin-bottom: 16px;">Orchestration</div>
-          <h3 class="service-title" style="font-size: 24px; margin-bottom: 24px;">Containers & DevOps</h3>
-          <p class="service-desc" style="margin-bottom: 32px;">We utilize Docker and Kubernetes to construct containerized isolation barriers, preventing system dependency leaks and standardizing deployments.</p>
-          
-          <ul style="list-style: none; padding: 0; margin-top: auto; display: flex; flex-direction: column; gap: 20px; border-top: 1px solid var(--border-light); padding-top: 24px;">
-            <li style="font-size: 14px; display: flex; align-items: start; gap: 12px; color: var(--text-dark); line-height: 1.5;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" style="flex-shrink: 0; margin-top: 2px;"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>Isolated Environments</strong>: Shielding individual microservices inside private Docker networks to prevent cross-contamination.</span>
-            </li>
-            <li style="font-size: 14px; display: flex; align-items: start; gap: 12px; color: var(--text-dark); line-height: 1.5;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" style="flex-shrink: 0; margin-top: 2px;"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>GitOps Pipelines</strong>: Creating automated, declarative GitHub Actions testing loops that validate builds before merging.</span>
-            </li>
-            <li style="font-size: 14px; display: flex; align-items: start; gap: 12px; color: var(--text-dark); line-height: 1.5;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" style="flex-shrink: 0; margin-top: 2px;"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>Air-Gapped Config</strong>: Engineering offline setup packages that spin up fully localized stacks in secure private networks.</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Deep Dive 2: Government Cloud -->
-        <div class="service-card" data-animate="fade-up" data-delay="100" style="display: flex; flex-direction: column; height: 100%; padding: 48px;">
-          <div class="service-icon" style="margin-bottom: 32px;">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="1.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          </div>
-          <div class="service-tag" style="margin-bottom: 16px;">GovCloud</div>
-          <h3 class="service-title" style="font-size: 24px; margin-bottom: 24px;">Secure Federal Cloud</h3>
-          <p class="service-desc" style="margin-bottom: 32px;">We implement infrastructure in AWS GovCloud and Azure Government, complying with strict federal isolation policies.</p>
-          
-          <ul style="list-style: none; padding: 0; margin-top: auto; display: flex; flex-direction: column; gap: 20px; border-top: 1px solid var(--border-light); padding-top: 24px;">
-            <li style="font-size: 14px; display: flex; align-items: start; gap: 12px; color: var(--text-dark); line-height: 1.5;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" style="flex-shrink: 0; margin-top: 2px;"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>AWS GovCloud Architectures</strong>: Designing isolated VPCs, secure subnets, and active encryption parameters for critical operations.</span>
-            </li>
-            <li style="font-size: 14px; display: flex; align-items: start; gap: 12px; color: var(--text-dark); line-height: 1.5;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" style="flex-shrink: 0; margin-top: 2px;"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>ATO Readiness</strong>: Authoring configuration playbooks and security logs to drastically accelerate Authority to Operate cycles.</span>
-            </li>
-            <li style="font-size: 14px; display: flex; align-items: start; gap: 12px; color: var(--text-dark); line-height: 1.5;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" style="flex-shrink: 0; margin-top: 2px;"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>Active Firewalls</strong>: Restricting ingress/egress metrics, monitoring logs, and configuring reverse proxy headers.</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Deep Dive 3: Databases -->
-        <div class="service-card" data-animate="fade-up" data-delay="200" style="display: flex; flex-direction: column; height: 100%; padding: 48px;">
-          <div class="service-icon" style="margin-bottom: 32px;">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
-          </div>
-          <div class="service-tag" style="margin-bottom: 16px;">Data Integrity</div>
-          <h3 class="service-title" style="font-size: 24px; margin-bottom: 24px;">PostgreSQL & Data</h3>
-          <p class="service-desc" style="margin-bottom: 32px;">We optimize PostgreSQL databases (including Supabase) for fast reading, clean structure, and transactional safety.</p>
-          
-          <ul style="list-style: none; padding: 0; margin-top: auto; display: flex; flex-direction: column; gap: 20px; border-top: 1px solid var(--border-light); padding-top: 24px;">
-            <li style="font-size: 14px; display: flex; align-items: start; gap: 12px; color: var(--text-dark); line-height: 1.5;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" style="flex-shrink: 0; margin-top: 2px;"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>Schema Design</strong>: Designing clean relations, indexes, foreign key configurations, and precise database triggers.</span>
-            </li>
-            <li style="font-size: 14px; display: flex; align-items: start; gap: 12px; color: var(--text-dark); line-height: 1.5;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" style="flex-shrink: 0; margin-top: 2px;"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>High Availability</strong>: Configuring hot standbys, automated database backup schedules, and fast failover parameters.</span>
-            </li>
-            <li style="font-size: 14px; display: flex; align-items: start; gap: 12px; color: var(--text-dark); line-height: 1.5;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" style="flex-shrink: 0; margin-top: 2px;"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>Query Optimization</strong>: Analyzing logs, refactoring joins, and establishing query caches to lower compute loads.</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CTA SECTION ===== -->
-  <section class="section" style="background: var(--bg-deep); text-align: center; padding: 120px 0;">
-    <div class="container">
-      <div style="max-width: 800px; margin: 0 auto;">
-        <h2 style="font-size: clamp(32px, 5vw, 56px); font-weight: 800; line-height: 1.1; margin-bottom: 24px; color: white;">Architect Absolute <br><span class="text-gradient">Infrastructure Security.</span></h2>
-        <p style="margin: 0 auto 48px; color: rgba(255,255,255,0.7); font-size: 18px; max-width: 600px;">Protect your assets with containerized, air-gapped reliability and GovCloud compliance. Let's design your cloud topology.</p>
-        <div style="display: flex; gap: 20px; justify-content: center; align-items: center;">
-          <a href="contact.html" class="btn btn-primary btn-lg">Request Consultation</a>
-          <a href="performance.html" class="btn btn-ghost btn-lg">View Capability Profile</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a href="index.html" class="nav-logo">
-            <img src="logo.jpg" alt="CreativeBoye Agency" class="logo-mark">
-            <span class="logo-text">CreativeBoye<span class="logo-accent">Agency</span></span>
-          </a>
-          <p class="footer-tagline">Enterprise-Grade Digital Experience & Technical Infrastructure for Government and Private Sectors.</p>
-        </div>
-        <div class="footer-links-group">
-          <h4>Services</h4>
-          <ul>
-            <li><a href="digital-experience.html">Digital Experience</a></li>
-            <li><a href="accessibility-compliance.html">Accessibility Compliance</a></li>
-            <li><a href="managed-infrastructure.html">Managed Infrastructure</a></li>
-            <li><a href="index.html#services">Content Strategy</a></li>
-          </ul>
-        </div>
-        <div class="footer-links-group">
-          <h4>Company</h4>
-          <ul>
-            <li><a href="capabilities.html">Capabilities</a></li>
-            <li><a href="performance.html">Past Performance</a></li>
-            <li><a href="research.html">Research</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 CreativeBoye Agency. All Rights Reserved.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
-</html>
+<body class="managed-infrastructure">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.jpg" width="44" height="44" alt=""><b>CreativeBoye<span> Agency</span></b></a>
+<button id="menu" aria-controls="navigation" aria-expanded="false" hidden>Menu <span aria-hidden="true">+</span></button>
+<nav id="navigation" aria-label="Main"><a href="index.html">Home</a><a href="index.html#services" aria-current="page">Services</a><a href="capabilities.html">Capabilities</a><a href="research.html">Research</a><a href="performance.html">Portfolio</a><a class="button talk" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main id="main"><div class="intro"><div class="wrap"><p class="kicker">Services &nbsp; / &nbsp; Managed infrastructure</p><h1>Hosting and technical support</h1><p class="lead">We help teams plan hosting, release updates and keep their digital services running.</p></div></div><section class="wrap split"><div><p class="kicker">Our approach</p><h2>How we <em>work.</em></h2></div><div><div class="row"><span class="num">01</span><div><h3>Deployment planning</h3><p>We map dependencies, configuration and hosting constraints before choosing a release process with your team.</p></div></div><div class="row"><span class="num">02</span><div><h3>Release management</h3><p>We prepare test environments, document rollback steps and check core journeys after each release.</p></div></div><div class="row"><span class="num">03</span><div><h3>Operations handoff</h3><p>We document monitoring, ownership, backup checks and escalation procedures so maintainers know where to start.</p></div></div></div></section><div class="wrap related"><a class="simple" href="index.html#services">All services <span aria-hidden="true">↗</span></a><a class="simple" href="research.html">Related research <span aria-hidden="true">↗</span></a></div><section class="cta"><div class="wrap"><h2>Tell us about <em>your project.</em></h2><a class="button" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a></div></section></main>
+<footer><div class="wrap">
+<div class="foot-top"><a class="brand" href="index.html"><img src="logo.jpg" width="44" height="44" alt=""><b>CreativeBoye<span> Agency</span></b></a><div><a href="mailto:hello@creativeboyeagency.com">hello@creativeboyeagency.com</a><br>Fredericksburg, Virginia</div>
+<nav aria-label="Footer"><a href="capabilities.html">Federal capabilities</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav></div>
+<div class="foot-bottom"><span>© 2026 CreativeBoye Agency, LLC</span><a href="performance.html">Thomas Boye Asante · Portfolio</a></div>
+</div></footer></body></html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementing WCAG 2.1 AA/AAA Focus Traps in JavaScript Frameworks | CreativeBoye Agency</title>
+<meta name="description" content="Implementing WCAG 2.1 AA/AAA Focus Traps in JavaScript Frameworks">
+<link rel="icon" href="favicon-32x32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#092f30">
+<link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script>
+</head>
+<body class="research-wcag-focus-traps">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.jpg" width="44" height="44" alt=""><b>CreativeBoye<span> Agency</span></b></a>
+<button id="menu" aria-controls="navigation" aria-expanded="false" hidden>Menu <span aria-hidden="true">+</span></button>
+<nav id="navigation" aria-label="Main"><a href="index.html">Home</a><a href="index.html#services">Services</a><a href="capabilities.html">Capabilities</a><a href="research.html" aria-current="page">Research</a><a href="performance.html">Portfolio</a><a class="button talk" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main id="main"><article class="reading"><a href="research.html">← Research</a><h1>Implementing WCAG 2.1 AA/AAA Focus Traps in JavaScript Frameworks</h1><p class="by">CreativeBoye Labs &nbsp; / &nbsp; Accessibility &nbsp; / &nbsp; June 2026</p><p>Section 508 audits treat focus management as a first-class requirement, not a nice-to-have. Success Criterion 2.4.3 (Focus Order) and 2.1.2 (No Keyboard Trap) sound like they contradict each other, and in a naive implementation, they do. The resolution is that a modal is allowed &mdash; required, even &mdash; to trap focus while it's open, as long as the user has a clearly documented, standard way to close it and return focus to where they started.</p>
+
+<h2>The anatomy of a compliant trap</h2>
+<p>A focus trap needs to do four things correctly, and most component libraries get at least one wrong:</p>
+<ul>
+  <li>Move focus to the dialog (or a sensible element inside it) the instant it opens</li>
+  <li>Cycle <code>Tab</code> and <code>Shift+Tab</code> only among focusable elements inside the dialog</li>
+  <li>Close on <code>Escape</code> and restore focus to the element that triggered it</li>
+  <li>Announce the dialog's role and label to assistive technology before focus moves</li>
+</ul>
+
+<h3>Why <code>inert</code> beats manual tabindex juggling</h3>
+<p>Older focus-trap implementations manually walk the DOM, collect focusable elements, and intercept <code>keydown</code> events to wrap the tab order. This works until the modal contains a third-party widget with its own focusable elements that get created after the trap is initialized. We moved our internal component library to the native <code>inert</code> attribute, applying it to every sibling of the dialog's root when it opens:</p>
+<pre><code>function openDialog(dialog) {
+  document.querySelectorAll('body > *:not(#dialog-root)')
+    .forEach(el => el.inert = true);
+  dialog.showModal();
+  dialog.querySelector('[data-autofocus]')?.focus();
+}</code></pre>
+<p>Because <code>inert</code> is enforced by the browser itself, it also removes those elements from the accessibility tree, which solves a second, quieter bug: screen reader users navigating by virtual cursor were previously able to "read through" background content while a modal was technically open.</p>
+
+<h2>Handling the announcement problem</h2>
+<p>Focus moving into a dialog is not the same as a screen reader announcing that a dialog has opened. We ran into this directly with VoiceOver on Safari, which occasionally announces only the first focusable child rather than the dialog's accessible name. The fix that held up across NVDA, JAWS, and VoiceOver was pairing <code>role="dialog"</code> and <code>aria-modal="true"</code> with an explicit <code>aria-labelledby</code> pointing at the visible heading, and ensuring that heading exists in the DOM before <code>focus()</code> is called &mdash; not after.</p>
+
+<blockquote>
+  A focus trap that works with a mouse and fails with a keyboard isn't a smaller bug. It's the only bug that matters for a 508 audit.
+</blockquote>
+
+<h3>Keyboard-bypass navigation</h3>
+<p>Beyond modals, 2.4.1 (Bypass Blocks) requires a mechanism to skip repeated navigation. We standardized a visually-hidden skip link that becomes visible on focus, targeting a <code>&lt;main id="main-content" tabindex="-1"&gt;</code> element. The <code>tabindex="-1"</code> is easy to forget and is the single most common reason skip links fail automated 508 scans &mdash; without it, the browser accepts the anchor jump but never actually moves keyboard focus.</p>
+
+<h2>Testing beyond automated scanners</h2>
+<p>Automated tools like axe-core catch missing labels and contrast violations reliably, but they cannot verify that <code>Tab</code> order matches visual order, or that focus actually returns to the trigger element on close. Every component we ship gets a manual pass with a keyboard only and a screen reader running, checked against a written test script derived directly from the relevant WCAG success criteria.</p>
+      <a class="simple" href="research.html">All research →</a></article></main>
+<footer><div class="wrap">
+<div class="foot-top"><a class="brand" href="index.html"><img src="logo.jpg" width="44" height="44" alt=""><b>CreativeBoye<span> Agency</span></b></a><div><a href="mailto:hello@creativeboyeagency.com">hello@creativeboyeagency.com</a><br>Fredericksburg, Virginia</div>
+<nav aria-label="Footer"><a href="capabilities.html">Federal capabilities</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav></div>
+<div class="foot-bottom"><span>© 2026 CreativeBoye Agency, LLC</span><a href="performance.html">Thomas Boye Asante · Portfolio</a></div>
+</div></footer></body></html>

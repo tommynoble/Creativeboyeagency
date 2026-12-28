@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next-Gen Content Pipelines: Blackmagic 6K RAW to Web-Optimized Media Delivery | CreativeBoye Agency</title>
+<meta name="description" content="Next-Gen Content Pipelines: Blackmagic 6K RAW to Web-Optimized Media Delivery">
+<link rel="icon" href="favicon-32x32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#092f30">
+<link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script>
+</head>
+<body class="research-media-pipelines">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.jpg" width="44" height="44" alt=""><b>CreativeBoye<span> Agency</span></b></a>
+<button id="menu" aria-controls="navigation" aria-expanded="false" hidden>Menu <span aria-hidden="true">+</span></button>
+<nav id="navigation" aria-label="Main"><a href="index.html">Home</a><a href="index.html#services">Services</a><a href="capabilities.html">Capabilities</a><a href="research.html" aria-current="page">Research</a><a href="performance.html">Portfolio</a><a class="button talk" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main id="main"><article class="reading"><a href="research.html">← Research</a><h1>Next-Gen Content Pipelines: Blackmagic 6K RAW to Web-Optimized Media Delivery</h1><p class="by">CreativeBoye Labs &nbsp; / &nbsp; Media &nbsp; / &nbsp; June 2026</p><p>When we produce training and orientation media for federal clients, the deliverable isn't just a finished video &mdash; it's an archive-grade master, a set of accessible captions, and a web-optimized stream that has to load quickly on government networks that are often more bandwidth-constrained than the public internet.</p>
+
+<h2>Capture: starting with more than you need</h2>
+<p>We shoot on Blackmagic cameras in 6K RAW whenever the schedule and budget allow it. RAW capture is expensive in storage terms, but it buys enormous flexibility during the grade &mdash; exposure and white balance decisions can be revisited without any quality loss, which matters when a client requests changes weeks after the shoot wraps.</p>
+
+<h3>Proxies keep the edit fast</h3>
+<p>Editing native 6K RAW on a laptop in the field is impractical, so every capture is immediately transcoded to lightweight ProRes Proxy files for offline editing. The RAW originals stay untouched on redundant storage until the final cut is locked, at which point we relink to full resolution for the online conform.</p>
+
+<h2>Grading in DaVinci Resolve</h2>
+<p>Color grading happens entirely in DaVinci Resolve, using a node-based structure that separates corrective work (exposure, white balance, lens correction) from creative look development. Keeping these as distinct node groups means a client-requested tone shift late in the process touches only the creative layer, not the underlying technical correction.</p>
+
+<blockquote>
+  A archive master you can't regrade in five years isn't an archive, it's just a video file.
+</blockquote>
+
+<h2>Encoding for the real network conditions clients have</h2>
+<p>The final step is where most in-house teams cut corners, and where we spend the most engineering effort. A single H.264 export at one bitrate is not sufficient for the range of devices and connections training content actually gets viewed on. Our delivery pipeline produces:</p>
+<ul>
+  <li>An adaptive-bitrate HLS ladder (typically 5 renditions from 480p to 1080p) for standard web playback</li>
+  <li>A high-bitrate MP4 fallback for offline distribution on government-issued devices with restricted streaming</li>
+  <li>WebVTT captions generated from the production script and hand-corrected against the final audio mix</li>
+</ul>
+
+<h3>Metadata is not an afterthought</h3>
+<p>Every asset that ships carries embedded metadata &mdash; production date, subject matter tags, accessibility status, and a content ID that ties back to our internal catalog. This lets client-side content teams search and reuse footage years later without needing to re-open the original project files, which is often the difference between a training library that stays current and one that quietly goes stale.</p>
+      <a class="simple" href="research.html">All research →</a></article></main>
+<footer><div class="wrap">
+<div class="foot-top"><a class="brand" href="index.html"><img src="logo.jpg" width="44" height="44" alt=""><b>CreativeBoye<span> Agency</span></b></a><div><a href="mailto:hello@creativeboyeagency.com">hello@creativeboyeagency.com</a><br>Fredericksburg, Virginia</div>
+<nav aria-label="Footer"><a href="capabilities.html">Federal capabilities</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav></div>
+<div class="foot-bottom"><span>© 2026 CreativeBoye Agency, LLC</span><a href="performance.html">Thomas Boye Asante · Portfolio</a></div>
+</div></footer></body></html>

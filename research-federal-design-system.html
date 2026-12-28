@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecting a Governed Federal Design System | CreativeBoye Agency</title>
+<meta name="description" content="Architecting a Governed Federal Design System">
+<link rel="icon" href="favicon-32x32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#092f30">
+<link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script>
+</head>
+<body class="research-federal-design-system">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.jpg" width="44" height="44" alt=""><b>CreativeBoye<span> Agency</span></b></a>
+<button id="menu" aria-controls="navigation" aria-expanded="false" hidden>Menu <span aria-hidden="true">+</span></button>
+<nav id="navigation" aria-label="Main"><a href="index.html">Home</a><a href="index.html#services">Services</a><a href="capabilities.html">Capabilities</a><a href="research.html" aria-current="page">Research</a><a href="performance.html">Portfolio</a><a class="button talk" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main id="main"><article class="reading"><a href="research.html">← Research</a><h1>Architecting a Governed Federal Design System</h1><p class="by">CreativeBoye Labs &nbsp; / &nbsp; Design &nbsp; / &nbsp; May 2026</p><p>When a federal program office asked us to unify the front end across eleven regional sub-agency sites, the technical part &mdash; building a component library &mdash; turned out to be the easy half. The hard half was designing a governance model that let each sub-agency express its own identity without quietly reintroducing the accessibility and consistency problems the project was funded to fix.</p>
+
+<h2>Tokens before components</h2>
+<p>We started with a token layer, not a component layer. Every color, spacing value, and type scale step is defined as a design token with a documented accessibility contract &mdash; for example, a token named <code>color.action.primary</code> is guaranteed to meet a 4.5:1 contrast ratio against <code>color.surface.default</code> in both the light and dark themes, and that guarantee is enforced by an automated contrast check in CI, not just documentation.</p>
+
+<h3>Two tiers of tokens</h3>
+<p>Sub-agencies are allowed to override a constrained set of "brand" tokens &mdash; primary color, logo, hero imagery &mdash; but cannot touch "system" tokens that govern spacing, focus indicators, or text contrast. This two-tier model is what let us say yes to a rebrand request in an afternoon instead of a sprint, while guaranteeing that no sub-agency could accidentally ship a WCAG failure through a brand override.</p>
+
+<h2>Governance as code, not as a PDF</h2>
+<p>Early design systems in government tend to live in a PDF style guide that nobody enforces. We shipped ours as an installable package with a linter that fails a build if a component consumes a raw hex value instead of a token, or if a custom component skips the required <code>aria-*</code> attributes baked into our base primitives.</p>
+
+<blockquote>
+  If following the design system is optional, it isn't a system. It's a suggestion with good intentions.
+  <cite>Design Systems Lead, CreativeBoye Labs</cite>
+</blockquote>
+
+<h3>Versioning across eleven independent deploy schedules</h3>
+<p>Each sub-agency site deploys on its own schedule, which means the design system has to support multiple major versions in production simultaneously without becoming impossible to maintain. We adopted semantic versioning with a strict deprecation window: a breaking change ships behind a new major version, the previous major receives critical accessibility and security patches for twelve months, and every sub-agency gets a migration guide generated directly from the changelog.</p>
+
+<h2>Measuring whether it actually worked</h2>
+<p>Eighteen months in, the clearest signal of success wasn't a design metric at all &mdash; it was a drop in Section 508 remediation tickets across the sub-agency portfolio of roughly 70%, concentrated almost entirely in components that had been migrated onto the shared system. The sites that hadn't yet adopted it kept generating tickets at the old rate, which made the business case for full migration straightforward to make to program leadership.</p>
+
+<div class="post-callout">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+  <div class="post-callout-body">
+    <strong>Field note</strong>
+    <p>Ship the linter before the component library gets its first external consumer. Retrofitting enforcement onto a system agencies are already depending on is a much harder conversation than starting with it in place.</p>
+  </div>
+</div>
+      <a class="simple" href="research.html">All research →</a></article></main>
+<footer><div class="wrap">
+<div class="foot-top"><a class="brand" href="index.html"><img src="logo.jpg" width="44" height="44" alt=""><b>CreativeBoye<span> Agency</span></b></a><div><a href="mailto:hello@creativeboyeagency.com">hello@creativeboyeagency.com</a><br>Fredericksburg, Virginia</div>
+<nav aria-label="Footer"><a href="capabilities.html">Federal capabilities</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav></div>
+<div class="foot-bottom"><span>© 2026 CreativeBoye Agency, LLC</span><a href="performance.html">Thomas Boye Asante · Portfolio</a></div>
+</div></footer></body></html>

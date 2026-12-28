@@ -1,200 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Accessibility Compliance | CreativeBoye Agency</title>
-  <meta name="description" content="Authoritative Section 508 and WCAG compliance solutions. Auditing, remediation, keyboard navigation design, and VPAT authoring for federal and enterprise digital assets.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="manifest" href="site.webmanifest">
-  <meta property="og:image" content="android-chrome-512x512.png">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:image" content="android-chrome-512x512.png">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility | CreativeBoye Agency</title>
+<meta name="description" content="We help teams find barriers in public websites and digital products, prioritize repairs and verify the fixes.">
+<link rel="icon" href="favicon-32x32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#092f30">
+<link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script>
 </head>
-<body>
-  <!-- ===== NAVIGATION ===== -->
-  <nav id="main-nav" class="nav">
-    <div class="nav-container">
-      <a href="index.html" class="nav-logo" id="nav-logo">
-        <img src="logo.jpg" alt="CreativeBoye Agency" class="logo-mark">
-        <span class="logo-text">CreativeBoye<span class="logo-accent">Agency</span></span>
-      </a>
-      <div class="nav-links" id="nav-links">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="index.html#services" class="nav-link">Services</a>
-        <a href="capabilities.html" class="nav-link">Capabilities</a>
-        <a href="performance.html" class="nav-link">Past Performance</a>
-        <a href="research.html" class="nav-link">Research</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-      </div>
-      <div class="nav-actions">
-        <a href="contact.html" class="btn btn-primary" id="nav-cta">Request Consultation</a>
-      </div>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- ===== PAGE HEADER ===== -->
-  <header class="page-header">
-    <div class="container">
-      <div class="page-header-tag" data-animate="fade-up">Federal Compliance</div>
-      <h1 class="page-header-title" data-animate="fade-up" data-delay="100">
-        Authoritative <span>Section 508</span> & WCAG Solutions.
-      </h1>
-      <div class="header-divider" data-animate="fade-up" data-delay="200" style="width: 80px; height: 4px; background: var(--primary); margin-top: 32px; border-radius: 2px;"></div>
-    </div>
-  </header>
-
-  <!-- ===== THE VISION (INSTITUTIONAL LIGHT) ===== -->
-  <section class="section" style="background: #f4f7f6; color: var(--text-dark);">
-    <div class="container">
-      <div class="section-header" style="text-align: left; max-width: 800px; margin-bottom: 80px;">
-        <span class="section-tag" style="background: var(--primary-subtle); color: var(--primary-dark);">Our Mission</span>
-        <h2 class="section-title" style="color: var(--text-dark);">Enforcing Digital Equity <br>Through <span class="text-gradient">Rigorous Compliance</span></h2>
-        <p class="section-desc" style="color: var(--text-dark-secondary);">Digital equity is an institutional mandate. We partner with government agencies and enterprise corporations to audit, remediate, and maintain fully accessible web systems conforming to WCAG 2.1 AA/AAA and Section 508 standards.</p>
-      </div>
-
-      <div class="capabilities-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;">
-        <!-- Deep Dive 1: Audits & Testing -->
-        <div class="service-card" data-animate="fade-up" data-delay="0" style="display: flex; flex-direction: column; height: 100%; padding: 48px;">
-          <div class="service-icon" style="margin-bottom: 32px;">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-          </div>
-          <div class="service-tag" style="margin-bottom: 16px;">Diagnostics</div>
-          <h3 class="service-title" style="font-size: 24px; margin-bottom: 24px;">Audits & Evaluation</h3>
-          <p class="service-desc" style="margin-bottom: 32px;">We conduct multi-tier accessibility assessments combining automated diagnostics with exhaustive human testing workflows.</p>
-          
-          <ul style="list-style: none; padding: 0; margin-top: auto; display: flex; flex-direction: column; gap: 20px; border-top: 1px solid var(--border-light); padding-top: 24px;">
-            <li style="font-size: 14px; display: flex; align-items: start; gap: 12px; color: var(--text-dark); line-height: 1.5;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" style="flex-shrink: 0; margin-top: 2px;"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>Manual Screen Readers</strong>: Testing across JAWS, NVDA, and VoiceOver to ensure structural reading hierarchies match human intent.</span>
-            </li>
-            <li style="font-size: 14px; display: flex; align-items: start; gap: 12px; color: var(--text-dark); line-height: 1.5;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" style="flex-shrink: 0; margin-top: 2px;"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>Automated Scan Gates</strong>: Implementing Axe-Core, Pa11y, and Lighthouse CI directly into build pipelines to prevent regressions.</span>
-            </li>
-            <li style="font-size: 14px; display: flex; align-items: start; gap: 12px; color: var(--text-dark); line-height: 1.5;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" style="flex-shrink: 0; margin-top: 2px;"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>User Testing panels</strong>: Facilitating audits with native assistive technology users to find contextual UX obstacles.</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Deep Dive 2: Remediation -->
-        <div class="service-card" data-animate="fade-up" data-delay="100" style="display: flex; flex-direction: column; height: 100%; padding: 48px;">
-          <div class="service-icon" style="margin-bottom: 32px;">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-          </div>
-          <div class="service-tag" style="margin-bottom: 16px;">Engineering</div>
-          <h3 class="service-title" style="font-size: 24px; margin-bottom: 24px;">Code Remediation</h3>
-          <p class="service-desc" style="margin-bottom: 32px;">We systematically clean up and restructure front-end HTML/CSS templates to natively support accessible operations.</p>
-          
-          <ul style="list-style: none; padding: 0; margin-top: auto; display: flex; flex-direction: column; gap: 20px; border-top: 1px solid var(--border-light); padding-top: 24px;">
-            <li style="font-size: 14px; display: flex; align-items: start; gap: 12px; color: var(--text-dark); line-height: 1.5;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" style="flex-shrink: 0; margin-top: 2px;"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>ARIA Role Mapping</strong>: Applying proper, standard semantic ARIA roles and labels to decoupled dynamic JavaScript blocks.</span>
-            </li>
-            <li style="font-size: 14px; display: flex; align-items: start; gap: 12px; color: var(--text-dark); line-height: 1.5;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" style="flex-shrink: 0; margin-top: 2px;"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>Keyboard Focus Logic</strong>: Designing clear keyboard loops, focus outlines, and bypass links to support non-mouse navigation.</span>
-            </li>
-            <li style="font-size: 14px; display: flex; align-items: start; gap: 12px; color: var(--text-dark); line-height: 1.5;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" style="flex-shrink: 0; margin-top: 2px;"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>Contrast & Scaling</strong>: Ensuring layouts scale up to 400% without loss of content and maintain optimal WCAG contrast ratios.</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Deep Dive 3: Certification -->
-        <div class="service-card" data-animate="fade-up" data-delay="200" style="display: flex; flex-direction: column; height: 100%; padding: 48px;">
-          <div class="service-icon" style="margin-bottom: 32px;">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-          </div>
-          <div class="service-tag" style="margin-bottom: 16px;">Documentation</div>
-          <h3 class="service-title" style="font-size: 24px; margin-bottom: 24px;">VPATs & Training</h3>
-          <p class="service-desc" style="margin-bottom: 32px;">We author legally compliant audit summaries and empower your product teams with modern accessible coding standards.</p>
-          
-          <ul style="list-style: none; padding: 0; margin-top: auto; display: flex; flex-direction: column; gap: 20px; border-top: 1px solid var(--border-light); padding-top: 24px;">
-            <li style="font-size: 14px; display: flex; align-items: start; gap: 12px; color: var(--text-dark); line-height: 1.5;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" style="flex-shrink: 0; margin-top: 2px;"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>VPAT Authoring</strong>: Compiling Section 508 Voluntary Product Accessibility Templates required for federal procurements.</span>
-            </li>
-            <li style="font-size: 14px; display: flex; align-items: start; gap: 12px; color: var(--text-dark); line-height: 1.5;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" style="flex-shrink: 0; margin-top: 2px;"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>Developer Training</strong>: Conducting custom workshops on accessible CSS grids, dynamic content updates, and screen reader design.</span>
-            </li>
-            <li style="font-size: 14px; display: flex; align-items: start; gap: 12px; color: var(--text-dark); line-height: 1.5;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" style="flex-shrink: 0; margin-top: 2px;"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>Compliance Policy Design</strong>: Formulating agency-wide digital accessibility plans and continuous integration rules.</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CTA SECTION ===== -->
-  <section class="section" style="background: var(--bg-deep); text-align: center; padding: 120px 0;">
-    <div class="container">
-      <div style="max-width: 800px; margin: 0 auto;">
-        <h2 style="font-size: clamp(32px, 5vw, 56px); font-weight: 800; line-height: 1.1; margin-bottom: 24px; color: white;">Mandate Digital Equity <br><span class="text-gradient">For Everyone.</span></h2>
-        <p style="margin: 0 auto 48px; color: rgba(255,255,255,0.7); font-size: 18px; max-width: 600px;">Ensure legal compliance, lower litigation risks, and unlock access for all citizens. Let us audit your platform.</p>
-        <div style="display: flex; gap: 20px; justify-content: center; align-items: center;">
-          <a href="contact.html" class="btn btn-primary btn-lg">Request Consultation</a>
-          <a href="capabilities.html" class="btn btn-ghost btn-lg">View Capability Profile</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a href="index.html" class="nav-logo">
-            <img src="logo.jpg" alt="CreativeBoye Agency" class="logo-mark">
-            <span class="logo-text">CreativeBoye<span class="logo-accent">Agency</span></span>
-          </a>
-          <p class="footer-tagline">Enterprise-Grade Digital Experience & Technical Infrastructure for Government and Private Sectors.</p>
-        </div>
-        <div class="footer-links-group">
-          <h4>Services</h4>
-          <ul>
-            <li><a href="digital-experience.html">Digital Experience</a></li>
-            <li><a href="accessibility-compliance.html">Accessibility Compliance</a></li>
-            <li><a href="index.html#services">Managed IT</a></li>
-            <li><a href="index.html#services">Content Strategy</a></li>
-          </ul>
-        </div>
-        <div class="footer-links-group">
-          <h4>Company</h4>
-          <ul>
-            <li><a href="capabilities.html">Capabilities</a></li>
-            <li><a href="performance.html">Past Performance</a></li>
-            <li><a href="research.html">Research</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 CreativeBoye Agency. All Rights Reserved.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
-</html>
+<body class="accessibility-compliance">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.jpg" width="44" height="44" alt=""><b>CreativeBoye<span> Agency</span></b></a>
+<button id="menu" aria-controls="navigation" aria-expanded="false" hidden>Menu <span aria-hidden="true">+</span></button>
+<nav id="navigation" aria-label="Main"><a href="index.html">Home</a><a href="index.html#services" aria-current="page">Services</a><a href="capabilities.html">Capabilities</a><a href="research.html">Research</a><a href="performance.html">Portfolio</a><a class="button talk" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main id="main"><div class="intro"><div class="wrap"><p class="kicker">Services &nbsp; / &nbsp; Accessibility</p><h1>Accessibility reviews and remediation</h1><p class="lead">We help teams find barriers in public websites and digital products, prioritize repairs and verify the fixes.</p></div></div><section class="wrap split"><div><p class="kicker">Our approach</p><h2>How we <em>work.</em></h2></div><div><div class="row"><span class="num">01</span><div><h3>Audit the critical paths</h3><p>We combine automated checks with keyboard, zoom and screen reader reviews of real tasks, from finding a page to submitting a form.</p></div></div><div class="row"><span class="num">02</span><div><h3>Document the fixes</h3><p>Each issue includes the affected component, a reproducible example and a repair recommendation tied to the agreed accessibility criteria.</p></div></div><div class="row"><span class="num">03</span><div><h3>Retest and hand off</h3><p>We check fixes against the original issue and document what remains open. We can help your team prepare evidence for a Section 508 review.</p></div></div></div></section><div class="wrap related"><a class="simple" href="index.html#services">All services <span aria-hidden="true">↗</span></a><a class="simple" href="research.html">Related research <span aria-hidden="true">↗</span></a></div><section class="cta"><div class="wrap"><h2>Tell us about <em>your project.</em></h2><a class="button" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a></div></section></main>
+<footer><div class="wrap">
+<div class="foot-top"><a class="brand" href="index.html"><img src="logo.jpg" width="44" height="44" alt=""><b>CreativeBoye<span> Agency</span></b></a><div><a href="mailto:hello@creativeboyeagency.com">hello@creativeboyeagency.com</a><br>Fredericksburg, Virginia</div>
+<nav aria-label="Footer"><a href="capabilities.html">Federal capabilities</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav></div>
+<div class="foot-bottom"><span>© 2026 CreativeBoye Agency, LLC</span><a href="performance.html">Thomas Boye Asante · Portfolio</a></div>
+</div></footer></body></html>

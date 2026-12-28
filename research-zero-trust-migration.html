@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero-Trust Architecture for Legacy Government Systems: A Migration Playbook | CreativeBoye Agency</title>
+<meta name="description" content="Zero-Trust Architecture for Legacy Government Systems: A Migration Playbook">
+<link rel="icon" href="favicon-32x32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#092f30">
+<link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script>
+</head>
+<body class="research-zero-trust-migration">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.jpg" width="44" height="44" alt=""><b>CreativeBoye<span> Agency</span></b></a>
+<button id="menu" aria-controls="navigation" aria-expanded="false" hidden>Menu <span aria-hidden="true">+</span></button>
+<nav id="navigation" aria-label="Main"><a href="index.html">Home</a><a href="index.html#services">Services</a><a href="capabilities.html">Capabilities</a><a href="research.html" aria-current="page">Research</a><a href="performance.html">Portfolio</a><a class="button talk" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main id="main"><article class="reading"><a href="research.html">← Research</a><h1>Zero-Trust Architecture for Legacy Government Systems: A Migration Playbook</h1><p class="by">CreativeBoye Labs &nbsp; / &nbsp; Infrastructure &nbsp; / &nbsp; May 2026</p><p>NIST SP 800-207 gives agencies a clear target architecture, but it says very little about how to get a fifteen-year-old system there without a multi-week outage. Our approach treats the migration as a sequence of reversible steps, each of which can be rolled back independently if it breaks something in production.</p>
+
+<h2>Start with identity, not the network</h2>
+<p>The instinct in a lot of legacy environments is to start segmenting the network &mdash; VLANs, firewall rules, micro-perimeters. We found it far more effective to start with identity: every service account and human user gets a strong, individually attributable identity before any network control changes. Without this step, network segmentation just recreates the perimeter model at a smaller scale, because access decisions are still based on "which subnet is this request coming from" rather than "who is this request from, and are they authorized for this specific resource."</p>
+
+<h3>Inventorying implicit trust</h3>
+<p>The most time-consuming part of any zero-trust migration is discovering the implicit trust relationships nobody documented &mdash; a batch job that authenticates by source IP, a legacy API that trusts any caller inside the DMZ. We build this inventory by mirroring production traffic into a passive analysis pipeline for several weeks before touching any policy, so every implicit trust relationship shows up as a data point rather than an outage.</p>
+
+<h2>The phased rollout</h2>
+<ol>
+  <li>Strong identity and MFA for all human and service accounts</li>
+  <li>Policy enforcement points deployed in <em>monitor-only</em> mode, logging what they would have blocked</li>
+  <li>Review of monitor-only logs with system owners to reclassify legitimate-but-undocumented traffic</li>
+  <li>Enforcement enabled per-service, starting with the lowest-criticality systems</li>
+  <li>Full enforcement, with a documented exception process for anything still pending remediation</li>
+</ol>
+
+<blockquote>
+  Zero trust fails politically before it fails technically. The rollback plan is what buys you the trust to enforce anything at all.
+</blockquote>
+
+<h3>Where legacy systems fight back</h3>
+<p>Some legacy applications simply cannot support modern authentication &mdash; no support for short-lived tokens, no ability to consume a signed assertion. For those, we deploy an authenticating reverse proxy immediately in front of the legacy service, so the zero-trust policy engine evaluates every request before it reaches code that was never designed to make its own access decisions. The legacy application keeps running unmodified; the trust boundary simply moves closer to it.</p>
+
+<h2>What "done" looks like</h2>
+<p>Full zero-trust maturity, per NIST's model, is a continuum rather than a checkbox. We measure migration progress against four dimensions &mdash; identity, device, network, and application &mdash; and report status on each independently, since it's common for an agency to be advanced on identity while still early on device posture. Presenting it this way keeps the conversation with program leadership honest about what's actually been achieved versus what's still in flight.</p>
+      <a class="simple" href="research.html">All research →</a></article></main>
+<footer><div class="wrap">
+<div class="foot-top"><a class="brand" href="index.html"><img src="logo.jpg" width="44" height="44" alt=""><b>CreativeBoye<span> Agency</span></b></a><div><a href="mailto:hello@creativeboyeagency.com">hello@creativeboyeagency.com</a><br>Fredericksburg, Virginia</div>
+<nav aria-label="Footer"><a href="capabilities.html">Federal capabilities</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav></div>
+<div class="foot-bottom"><span>© 2026 CreativeBoye Agency, LLC</span><a href="performance.html">Thomas Boye Asante · Portfolio</a></div>
+</div></footer></body></html>
