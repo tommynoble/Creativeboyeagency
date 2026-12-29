@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>Private design preview | CreativeBoye</title>
+<link rel="icon" href="/favicon-32x32.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e8eeeb;color:#0d3436;font:16px/1.45 Arial,sans-serif}
+[hidden]{display:none!important}
+#notice{max-width:31rem;margin:18vh auto;padding:28px}
+h1{font:normal 2.3rem Georgia,serif;margin:12px 0}
+header,nav,.who{display:flex;align-items:center;gap:14px}
+header{background:#0d3436;color:white;justify-content:space-between;padding:9px 2vw}
+img{height:40px}
+strong{font-size:15px}
+small{display:block;font-size:13px;color:#d1e5dc}
+nav{gap:6px}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 14px Arial,sans-serif;background:transparent;color:inherit;border:1px solid #77918d;min-height:44px;padding:0 15px;border-radius:30px;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],a:hover,button:hover{background:#def5e6;color:#0d3436}
+:focus-visible{outline:3px solid #fdc743;outline-offset:2px}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+main{min-height:0;flex:1;display:grid;place-items:center;grid-template-rows:100%;grid-template-columns:100%}
+iframe{width:100%;height:100%;border:0;background:white}
+main.phone{padding:14px}
+.phone iframe{max-width:390px;max-height:844px;border-radius:24px;box-shadow:0 0 0 5px #0d3436,0 6px 18px #0d343630}
+dialog{border:0;padding:30px;max-width:min(92vw,440px);border-radius:16px;color:#0d3436}
+dialog::backdrop{background:#0d343690}
+dialog a{background:#0d3436;color:white}
+dialog h2{margin:0;font:26px Georgia}
+@media(max-width:830px){img,nav button{display:none}header{padding:8px 12px}strong{font-size:13px}small{font-size:12px}nav a{padding:0 10px;font-size:12px;white-space:nowrap}main.phone{padding:0}.phone iframe{max-height:none;max-width:none;border-radius:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<section id="notice" role="status"><b>CreativeBoye Agency</b><h1>Private design preview</h1><p id="status">Open the complete review link from your proposal to see the design.</p><noscript>Please enable JavaScript to open this preview.</noscript></section>
+<div id="app" hidden>
+<header><div class="who"><img src="/logo.jpg" alt="CreativeBoye"><div><strong>Private design preview · Shared by link only</strong><small>For Shawnee Health review only. Anyone with this link can view it.</small></div></div>
+<nav aria-label="Preview controls"><button aria-pressed="true" id="wide">Full width</button><button aria-pressed="false" id="phone">Mobile</button><a id="open" target="_blank" rel="noopener noreferrer">New tab ↗</a></nav></header>
+<main><iframe title="Shawnee Health homepage design concept" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></main>
+</div>
+<dialog aria-labelledby="heading"><h2 id="heading">Leave this preview?</h2><p>This opens Shawnee Health’s existing website in a new tab. Your design preview will stay here.</p><form method="dialog"><button autofocus>Stay here</button> <a id="go" target="_blank" rel="noopener noreferrer">Continue ↗</a></form></dialog>
+<script>
+const $=s=>document.querySelector(s), frame=$('iframe'), modal=$('dialog')
+function mode(mobile){
+  $('main').classList.toggle('phone',mobile)
+  $('#wide').setAttribute('aria-pressed',String(!mobile))
+  $('#phone').setAttribute('aria-pressed',String(mobile))
+}
+$('#wide').onclick=()=>mode(false)
+$('#phone').onclick=()=>mode(true)
+$('#go').onclick=()=>modal.close()
+window.addEventListener('message',e=>{
+  if(e.source!==frame.contentWindow || typeof e.data!=='string')return
+  const url=new URL(e.data,location.origin)
+  if(url.origin!=='https://www.shawneehealth.com')return
+  $('#go').href=url.href
+  modal.showModal()
+})
+async function preview(){
+  const code=location.hash.slice(1)
+  if(!/^[0-9a-f]{64}$/.test(code))return
+  $('#status').textContent='Opening the design…'
+  try{
+    const key=await crypto.subtle.importKey('raw',Uint8Array.from(code.match(/../g),s=>parseInt(s,16)),'AES-GCM',false,['decrypt'])
+    const result=await fetch('/concepts/shawnee/review.bin',{cache:'no-store',signal:AbortSignal.timeout(15000)})
+    if(!result.ok)throw Error()
+    const data=new Uint8Array(await result.arrayBuffer())
+    const html=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12))
+    frame.srcdoc=new TextDecoder().decode(html)
+    $('#open').href=location.href
+    $('#notice').hidden=true
+    $('#app').hidden=false
+    document.title='Shawnee Health | Private CreativeBoye preview'
+  }catch{
+    $('#status').textContent='The design could not open. Check your connection and reopen the full link in your proposal.'
+  }
+}
+preview()
+</script>
+</body></html>
