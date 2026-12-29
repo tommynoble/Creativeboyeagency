@@ -32,12 +32,36 @@ dialog::backdrop{background:#0d343690}
 dialog a{background:#0d3436;color:white}
 dialog h2{margin:0;font:26px Georgia}
 @media(max-width:830px){img,nav button{display:none}header{padding:8px 12px}strong{font-size:13px}small{font-size:12px}nav a{padding:0 10px;font-size:12px;white-space:nowrap}main.phone{padding:0}.phone iframe{max-height:none;max-width:none;border-radius:0;box-shadow:none}}
+
+#notice{width:min(92%,450px);margin:clamp(24px,13vh,160px) auto;background:#fff;border-radius:20px;padding:clamp(22px,5vw,40px);box-shadow:0 12px 40px #0d343610}
+#notice img{display:block;border-radius:9px}
+#notice h1{font-size:clamp(26px,6vw,35px);line-height:1.12;margin:30px 0 16px}
+#notice p{color:#445c59;margin:0 0 22px}
+#notice label{font-size:14px;font-weight:bold}
+#notice input,#notice button{display:block;width:100%;padding:14px 16px;margin-top:7px}
+#notice input{font:18px monospace;border:1px solid #72928c;border-radius:8px;text-transform:uppercase;letter-spacing:.05em}
+#notice button{background:#006953;color:white;font-size:16px;margin-top:16px;border:none}
+#notice button:hover{background:#0d3436}
+#notice :focus-visible{outline-color:#006953}
+#notice #status{color:#922b20;margin:12px 0 0;font-size:14px}
+#notice #status:empty{display:none}
 </style>
 </head>
 <body>
-<section id="notice" role="status"><b>CreativeBoye Agency</b><h1>Private design preview</h1><p id="status">Open the complete review link from your proposal to see the design.</p><noscript>Please enable JavaScript to open this preview.</noscript></section>
+<section id="notice">
+<div class="who"><img src="/logo.jpg" alt=""><b>CreativeBoye Agency</b></div>
+<h1>Private design preview</h1>
+<p>Enter the access code printed beside the preview button on page 1 of your proposal.</p>
+<form id="unlock" autocomplete="off">
+<label for="code">Access code</label>
+<input id="code" required spellcheck="false" autocapitalize="characters" autocomplete="off" maxlength="40" aria-describedby="status">
+<button type="submit">Open preview →</button>
+<p id="status" role="status"></p>
+</form>
+<noscript>Enable JavaScript to view the design.</noscript>
+</section>
 <div id="app" hidden>
-<header><div class="who"><img src="/logo.jpg" alt="CreativeBoye"><div><strong>Private design preview · Shared by link only</strong><small>For Shawnee Health review only. Anyone with this link can view it.</small></div></div>
+<header><div class="who"><img src="/logo.jpg" alt="CreativeBoye"><div><strong>Private design preview · Shawnee Health</strong><small>For review only. Please keep the code private.</small></div></div>
 <nav aria-label="Preview controls"><button aria-pressed="true" id="wide">Full width</button><button aria-pressed="false" id="phone">Mobile</button><a id="open" target="_blank" rel="noopener noreferrer">New tab ↗</a></nav></header>
 <main><iframe title="Shawnee Health homepage design concept" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></main>
 </div>
@@ -59,25 +83,41 @@ window.addEventListener('message',e=>{
   $('#go').href=url.href
   modal.showModal()
 })
-async function preview(){
-  const code=location.hash.slice(1)
-  if(!/^[0-9a-f]{64}$/.test(code))return
-  $('#status').textContent='Opening the design…'
+if(location.hash)history.replaceState(null,'',location.pathname)
+const field=$('#code'), statusLine=$('#status'), submit=$('#unlock button')
+$('#unlock').onsubmit=async event=>{
+  event.preventDefault()
+  if(submit.disabled)return
+  const code=field.value.toUpperCase().replace(/[\s-]/g,'')
+  if(!/^[A-Z2-9]{12}$/.test(code)){
+    statusLine.textContent='Enter all 12 letters and numbers from the proposal.'
+    field.focus()
+    return
+  }
+  submit.disabled=true
+  submit.textContent='Checking code…'
+  statusLine.textContent=''
   try{
-    const key=await crypto.subtle.importKey('raw',Uint8Array.from(code.match(/../g),s=>parseInt(s,16)),'AES-GCM',false,['decrypt'])
     const result=await fetch('/concepts/shawnee/review.bin',{cache:'no-store',signal:AbortSignal.timeout(15000)})
     if(!result.ok)throw Error()
     const data=new Uint8Array(await result.arrayBuffer())
-    const html=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12))
+    const input=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey'])
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:data.slice(0,16)},input,{name:'AES-GCM',length:256},false,['decrypt'])
+    const html=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(16,28)},key,data.slice(28))
+    field.value=''
     frame.srcdoc=new TextDecoder().decode(html)
-    $('#open').href=location.href
+    $('#open').href=location.pathname
     $('#notice').hidden=true
     $('#app').hidden=false
     document.title='Shawnee Health | Private CreativeBoye preview'
-  }catch{
-    $('#status').textContent='The design could not open. Check your connection and reopen the full link in your proposal.'
+    frame.focus()
+  }catch(error){
+    statusLine.textContent=error.name==='OperationError'?'That code didn’t work. Check page 1 and try again.':'Unable to load the preview. Check your connection and try again.'
+    field.select()
+  }finally{
+    submit.disabled=false
+    submit.textContent='Open preview →'
   }
 }
-preview()
 </script>
 </body></html>
