@@ -1,3 +1,7 @@
+// Keep old homepage bookmarks usable without exposing the index filename.
+if (location.pathname === '/index.html') {
+  history.replaceState(history.state, '', '/' + location.search + location.hash)
+}
 const menu = document.querySelector('#menu')
 const nav = document.querySelector('#navigation')
 const mobile = matchMedia('(max-width:900px)')
@@ -70,13 +74,32 @@ if(viewer && viewer.showModal){
       event.preventDefault()
       const name=link.closest('.project').querySelector('h2').textContent
       const live=link.hasAttribute('data-live')
-      const label=name+(live?' · Live website':' · Case study')
+      const prototype=link.hasAttribute('data-prototype')
+      const label=prototype?'WEB.mil · Independent prototype':name+(live?' · Live website':' · Case study')
       viewer.querySelector('strong').textContent=label
       external.href=link.href
       const frame=document.createElement('iframe')
       frame.title=label
       frame.referrerPolicy='no-referrer'
       frame.sandbox='allow-scripts allow-same-origin'
+      if(link.closest('#webmil')){
+        frame.addEventListener('load',()=>{
+          try{
+            const url=new URL(frame.contentWindow.location.href)
+            if(url.origin!==location.origin)return
+            external.href=url.href
+            const demo=url.pathname.startsWith('/concepts/webmil/')
+            const heading=demo?'WEB.mil · Independent prototype':'WEB.mil · Case study'
+            viewer.querySelector('strong').textContent=frame.title=heading
+            if(!demo){
+              frame.contentDocument.querySelector('[data-return]')?.addEventListener('click',e=>{
+                if(!e.metaKey&&!e.ctrlKey){e.preventDefault();viewer.close()}
+              })
+            }
+          }catch{/* An external destination may block access. */}
+        })
+        frame.sandbox.add('allow-modals')
+      }
       if(!live)frame.sandbox.add('allow-popups','allow-popups-to-escape-sandbox')
       frame.src=link.href
       container.replaceChildren(frame)

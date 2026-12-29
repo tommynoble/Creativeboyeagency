@@ -1,0 +1,35 @@
+#webmil,#webmil-study{scroll-margin-top:112px}
+.webmil .cover{background:radial-gradient(ellipse at 80% 115%,#4784bb,transparent 68%),linear-gradient(125deg,#071931,#123964);color:#fff}
+.webmil .cover small{color:#c6e6ff}
+.webmil .cover h2 em{display:block;font:italic 1.03em/1.04 Georgia,serif;color:#c1defa;letter-spacing:-.065em}
+.webmil .open-icon{border-color:#ffffff80}
+.webmil .cover:hover .open-icon{color:#0b2845;background:white}
+.webmil .desktop-window span{color:#243e52}
+.webmil .desktop-window img,.webmil .mobile-site,.wm-story img{height:auto}
+.webmil .desktop-window{box-shadow:0 2cqw 6cqw #00122d70}
+.webmil .mobile-site{top:41%;left:83%}
+.webmil summary{cursor:pointer;padding:12px 0}
+.webmil .study-jump{display:none}
+.webmil.enhanced .study-jump{display:inline-flex}
+.webmil.enhanced summary{display:none}
+.wm-story{display:grid;grid-template-columns:4fr 6fr;gap:6%;border-block:1px solid var(--line);padding:clamp(26px,4vw,65px) 0;margin-top:18px}
+.wm-story h3{font-size:clamp(32px,3.2vw,58px)}
+.wm-story p:not(.kicker){margin-top:18px}
+.wm-note,.wm-story figcaption{font-size:15px;color:var(--muted)}
+.wm-choices{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.wm-choices button{border:1px solid #869e98;border-radius:26px;background:transparent;min-height:44px;padding:7px 16px;font-size:15px;font-weight:550}
+.wm-choices button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.wm-story figure{margin:0}
+.wm-story img{display:block;width:100%;border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
+.wm-story .simple{color:#17604b}
+@media(max-width:900px){.wm-story{grid-template-columns:1fr;gap:26px}}
+@media(max-width:760px){
+ .webmil .cover h2 em{display:inline}
+ .webmil .cover small{letter-spacing:.06em}
+ .webmil .mobile-site{left:72%;top:47%}
+ .wm-choices button{padding:6px 10px;font-size:13px}
+}
+.webmil button.study-jump{background:none;border:0;padding:0;gap:7px;align-items:center;min-height:44px;color:#17604b;font-size:inherit;font-weight:600}
+.webmil .project-links{font-size:16px}
+@media(max-width:980px){.webmil .project-links{font-size:14px}}
+@media(max-width:390px){.webmil .project-links{font-size:13px}}
