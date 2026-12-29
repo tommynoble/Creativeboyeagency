@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>Private design preview | CreativeBoye</title>
+<link rel="icon" href="/favicon-32x32.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e8eeeb;color:#0d3436;font:16px/1.45 Arial,sans-serif}
+[hidden]{display:none!important}
+#notice{max-width:31rem;margin:18vh auto;padding:28px}
+h1{font:normal 2.3rem Georgia,serif;margin:12px 0}
+header,nav,.who{display:flex;align-items:center;gap:14px}
+header{background:#0d3436;color:white;justify-content:space-between;padding:9px 2vw}
+img{height:40px}
+strong{font-size:15px}
+small{display:block;font-size:13px;color:#d1e5dc}
+nav{gap:6px}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 14px Arial,sans-serif;background:transparent;color:inherit;border:1px solid #77918d;min-height:44px;padding:0 15px;border-radius:30px;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],a:hover,button:hover{background:#def5e6;color:#0d3436}
+:focus-visible{outline:3px solid #fdc743;outline-offset:2px}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+main{min-height:0;flex:1;display:grid;place-items:center;grid-template-rows:100%;grid-template-columns:100%}
+iframe{width:100%;height:100%;border:0;background:white}
+main.phone{padding:14px}
+.phone iframe{max-width:390px;max-height:844px;border-radius:24px;box-shadow:0 0 0 5px #0d3436,0 6px 18px #0d343630}
+dialog{border:0;padding:30px;max-width:min(92vw,440px);border-radius:16px;color:#0d3436}
+dialog::backdrop{background:#0d343690}
+dialog a{background:#0d3436;color:white}
+dialog h2{margin:0;font:26px Georgia}
+@media(max-width:830px){img,nav button{display:none}header{padding:8px 12px}strong{font-size:13px}small{font-size:12px}nav a{padding:0 10px;font-size:12px;white-space:nowrap}main.phone{padding:0}.phone iframe{max-height:none;max-width:none;border-radius:0;box-shadow:none}}
+
+#notice{width:min(92%,450px);margin:clamp(24px,13vh,160px) auto;background:#fff;border-radius:20px;padding:clamp(22px,5vw,40px);box-shadow:0 12px 40px #0d343610}
+#notice img{display:block;border-radius:9px}
+#notice h1{font-size:clamp(26px,6vw,35px);line-height:1.12;margin:30px 0 16px}
+#notice p{color:#445c59;margin:0 0 22px}
+#notice label{font-size:14px;font-weight:bold}
+#notice input,#notice button{display:block;width:100%;padding:14px 16px;margin-top:7px}
+#notice input{font:18px monospace;border:1px solid #72928c;border-radius:8px;text-transform:uppercase;letter-spacing:.05em}
+#notice button{background:#006953;color:white;font-size:16px;margin-top:16px;border:none}
+#notice button:hover{background:#0d3436}
+#notice :focus-visible{outline-color:#006953}
+#notice #status{color:#922b20;margin:12px 0 0;font-size:14px}
+#notice #status:empty{display:none}
+</style>
+</head>
+<body>
+<section id="notice">
+<div class="who"><img src="/logo.jpg" alt=""><b>CreativeBoye Agency</b></div>
+<h1>Private design preview</h1>
+<p>Enter the access code printed beside the preview button on page 1 of your proposal.</p>
+<form id="unlock" autocomplete="off">
+<label for="code">Access code</label>
+<input id="code" required spellcheck="false" autocapitalize="characters" autocomplete="off" maxlength="40" aria-describedby="status">
+<button type="submit">Open preview →</button>
+<p id="status" role="status"></p>
+</form>
+<noscript>Enable JavaScript to view the design.</noscript>
+</section>
+<div id="app" hidden>
+<header><div class="who"><img src="/logo.jpg" alt="CreativeBoye"><div><strong>Private design preview · Hobby Area District</strong><small>For review only. Please keep the code private.</small></div></div>
+<nav aria-label="Preview controls"><button aria-pressed="true" id="wide">Full width</button><button aria-pressed="false" id="phone">Mobile</button><a id="open" target="_blank" rel="noopener noreferrer">New tab ↗</a></nav></header>
+<main><iframe title="Hobby Area District homepage design concept" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></main>
+</div>
+<dialog aria-labelledby="heading"><h2 id="heading">Leave this preview?</h2><p>This opens Hobby Area District’s existing website in a new tab. Your design preview will stay here.</p><form method="dialog"><button autofocus>Stay here</button> <a id="go" target="_blank" rel="noopener noreferrer">Continue ↗</a></form></dialog>
+<script>
+const $=s=>document.querySelector(s), frame=$('iframe'), modal=$('dialog')
+function mode(mobile){
+  $('main').classList.toggle('phone',mobile)
+  $('#wide').setAttribute('aria-pressed',String(!mobile))
+  $('#phone').setAttribute('aria-pressed',String(mobile))
+}
+$('#wide').onclick=()=>mode(false)
+$('#phone').onclick=()=>mode(true)
+$('#go').onclick=()=>modal.close()
+window.addEventListener('message',e=>{
+  if(e.source!==frame.contentWindow || typeof e.data!=='string')return
+  const url=new URL(e.data,location.origin)
+  if(url.origin!=='https://hadistrict.org')return
+  $('#go').href=url.href
+  modal.showModal()
+})
+if(location.hash)history.replaceState(null,'',location.pathname)
+const field=$('#code'), statusLine=$('#status'), submit=$('#unlock button')
+$('#unlock').onsubmit=async event=>{
+  event.preventDefault()
+  if(submit.disabled)return
+  const code=field.value.toUpperCase().replace(/[\s-]/g,'')
+  if(!/^[A-Z2-9]{12}$/.test(code)){
+    statusLine.textContent='Enter all 12 letters and numbers from the proposal.'
+    field.focus()
+    return
+  }
+  submit.disabled=true
+  submit.textContent='Checking code…'
+  statusLine.textContent=''
+  try{
+    const result=await fetch('/concepts/hobby/review.bin',{cache:'no-store',signal:AbortSignal.timeout(15000)})
+    if(!result.ok)throw Error()
+    const data=new Uint8Array(await result.arrayBuffer())
+    const input=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey'])
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:data.slice(0,16)},input,{name:'AES-GCM',length:256},false,['decrypt'])
+    const html=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(16,28)},key,data.slice(28))
+    field.value=''
+    frame.srcdoc=new TextDecoder().decode(html)
+    $('#open').href=location.pathname
+    $('#notice').hidden=true
+    $('#app').hidden=false
+    document.title='Hobby Area District | Private CreativeBoye preview'
+    frame.focus()
+  }catch(error){
+    statusLine.textContent=error.name==='OperationError'?'That code didn’t work. Check page 1 and try again.':'Unable to load the preview. Check your connection and try again.'
+    field.select()
+  }finally{
+    submit.disabled=false
+    submit.textContent='Open preview →'
+  }
+}
+</script>
+</body></html>
